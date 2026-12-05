@@ -1,0 +1,252 @@
+/* macOS System Settings–inspired chrome (light + dark, responsive) */
+
+window.macos-settings {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+.macos-sidebar {
+  background-color: alpha(@headerbar_bg_color, 0.92);
+  border-right: 1px solid alpha(@borders, 0.9);
+  min-width: 160px;
+  padding: 8px 8px 12px 8px;
+}
+
+.macos-sidebar-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 4px 6px 8px 6px;
+  color: @window_fg_color;
+}
+
+.macos-search {
+  margin: 0 4px 10px 4px;
+  border-radius: 8px;
+}
+
+.macos-nav-list {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.macos-nav-list row {
+  border-radius: 8px;
+  margin: 1px 0;
+  padding: 2px 4px;
+  min-height: 34px;
+  color: @window_fg_color;
+}
+
+.macos-nav-list row:hover {
+  background-color: alpha(@window_fg_color, 0.06);
+}
+
+.macos-nav-list row:selected {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+.macos-nav-list row:selected label {
+  color: @accent_fg_color;
+}
+
+.macos-nav-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.macos-nav-info {
+  font-size: 10.5px;
+  font-weight: 400;
+  opacity: 0.62;
+  color: inherit;
+  margin-top: 0;
+}
+
+.macos-nav-list row:selected .macos-nav-info {
+  opacity: 0.85;
+  color: @accent_fg_color;
+}
+
+.macos-icon-badge {
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 6px;
+  padding: 4px;
+  margin-right: 8px;
+}
+
+.macos-icon-badge image {
+  color: white;
+  -gtk-icon-size: 14px;
+}
+
+.badge-blue { background-color: #0a84ff; }
+.badge-purple { background-color: #bf5af2; }
+.badge-orange { background-color: #ff9f0a; }
+.badge-green { background-color: #30d158; }
+.badge-pink { background-color: #ff375f; }
+.badge-teal { background-color: #64d2ff; }
+
+.macos-content {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+.macos-content-header {
+  padding: 14px 16px 6px 16px;
+}
+
+.macos-page-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: @window_fg_color;
+}
+
+.macos-page-subtitle {
+  font-size: 12px;
+  color: @dim_label_color;
+  margin-top: 2px;
+}
+
+.macos-toolbar-actions {
+  padding: 0 16px 10px 16px;
+}
+
+.macos-apply {
+  border-radius: 980px;
+  padding: 4px 14px;
+  font-weight: 600;
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+.macos-apply:hover {
+  filter: brightness(1.08);
+}
+
+.macos-secondary {
+  border-radius: 980px;
+  padding: 4px 12px;
+}
+
+.macos-card-wrap {
+  margin: 0 12px 16px 12px;
+}
+
+.macos-card-wrap preferencesgroup,
+.macos-card-wrap .preferences-group {
+  margin-bottom: 14px;
+}
+
+/* Keep preference rows from forcing an oversized natural width */
+.macos-content row,
+.macos-content spinrow,
+.macos-content comborow,
+.macos-content actionrow,
+.macos-content switchrow,
+.macos-content entryrow,
+.macos-content passwordentryrow,
+.macos-content buttonrow {
+  min-width: 0;
+}
+
+.macos-content scale {
+  min-width: 72px;
+  max-width: 220px;
+}
+
+/* Rounded inset cards */
+.macos-content list,
+.macos-content preferencesgroup > box > box > list {
+  border-radius: 12px;
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border: 1px solid alpha(@borders, 0.85);
+  box-shadow: 0 1px 2px alpha(#000, 0.04);
+}
+
+.wallpaper-grid {
+  margin-top: 8px;
+}
+
+.wallpaper-card {
+  border-radius: 12px;
+  padding: 0;
+  background: @card_bg_color;
+  border: 1px solid alpha(@borders, 0.9);
+}
+
+.wallpaper-card picture {
+  border-radius: 11px;
+}
+
+.wallpaper-selected {
+  outline: 3px solid @accent_bg_color;
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.wallpaper-name {
+  background: alpha(#000, 0.55);
+  color: white;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 0 0 11px 11px;
+}
+
+@media (max-width: 800px) {
+  .macos-content-header {
+    padding: 10px 12px 4px 12px;
+  }
+
+  .macos-page-title {
+    font-size: 20px;
+  }
+
+  .macos-toolbar-actions {
+    padding: 0 12px 8px 12px;
+  }
+
+  .macos-card-wrap {
+    margin: 0 8px 12px 8px;
+  }
+
+  .macos-sidebar-title {
+    font-size: 18px;
+  }
+}
+
+/* Stronger dark-mode polish */
+.dark .macos-sidebar {
+  background-color: alpha(#1c1c1e, 0.96);
+  border-right: 1px solid alpha(#fff, 0.08);
+}
+
+.dark .macos-content {
+  background-color: #1c1c1e;
+}
+
+.dark window.macos-settings {
+  background-color: #1c1c1e;
+}
+
+.dark .macos-content list,
+.dark .macos-content preferencesgroup > box > box > list {
+  background-color: #2c2c2e;
+  border: 1px solid alpha(#fff, 0.08);
+  box-shadow: none;
+}
+
+.dark .macos-nav-list row:hover {
+  background-color: alpha(#fff, 0.08);
+}
+
+.dark .wallpaper-card {
+  background-color: #2c2c2e;
+  border: 1px solid alpha(#fff, 0.1);
+}
