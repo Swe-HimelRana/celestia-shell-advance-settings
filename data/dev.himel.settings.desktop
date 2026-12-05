@@ -1,10 +1,10 @@
 [Desktop Entry]
 Name=Himel Settings
 Comment=Tune Caelestia and Hyprland
-Exec=/home/himel/himel-settings/himel-settings
+Exec=himel-settings
 Icon=preferences-desktop
 Terminal=false
 Type=Application
 Categories=Settings;DesktopSettings;
 StartupNotify=true
-Keywords=caelestia;hyprland;gaps;wallpaper;
+Keywords=caelestia;hyprland;gaps;wallpaper;startup;cron;

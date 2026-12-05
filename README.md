@@ -6,21 +6,49 @@ Built by **Himel** · [himelrana.com](https://himelrana.com) · contact@himelran
 
 **License:** GNU GPL-3.0 (see [`LICENSE`](LICENSE))
 
+## Requirements
+
+- Arch Linux (or similar) with Hyprland + Caelestia
+- Python 3.11+
+- `python-gobject`, `gtk4`, `libadwaita`
+
+```bash
+sudo pacman -S --needed python python-gobject gtk4 libadwaita
+```
+
+## Install
+
+From a release archive or this repo:
+
+```bash
+./scripts/install.sh
+```
+
+That installs to `~/.local` (`himel-settings` on PATH + a desktop entry).
+
 ## Run
 
 ```bash
-cd ~/himel-settings
-./himel-settings
+himel-settings
 ```
 
-Or:
+Or from the repo:
 
 ```bash
+./himel-settings
+# or
 python3 -m himel_settings
 ```
 
 Shortcut: **Super+Shift+,**
 
+## Release build
+
+```bash
+./scripts/build-release.sh
+```
+
+Creates `dist/himel-settings-<version>.tar.gz`, `.zip`, and `.sha256`.
 ## Apply
 
 Change values, then click **Apply**. That writes:
